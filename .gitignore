@@ -1,0 +1,27 @@
+# IDEs y Sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Variables de entorno y credenciales OCI
+.env
+*.pem
+*.key
+.oci/
+
+# Python (Data Science & FastAPI)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ipynb_checkpoints/
+*.joblib
+
+# Java (Spring Boot)
+target/
+*.log
+
+# Frontend (React / Node)
+node_modules/
+dist/
