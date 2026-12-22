@@ -3,7 +3,9 @@
 > **Equipo 32 · Hackathon ONE G9 (Alura + Oracle)**  
 > Rama de trabajo: `feat/frontend` · Solo capa de presentación (el backend y el servicio ML viven en otros módulos del repo).
 
-Este documento explica **cómo se creó el proyecto**, **qué stack usa** y **qué contendrá cada carpeta** para que todo el equipo trabaje con el mismo criterio.
+Este documento explica **cómo se creó el proyecto**, **qué stack usa** y **qué contiene cada carpeta** para que todo el equipo trabaje con el mismo criterio.
+
+> 📘 **Guía de trabajo del equipo:** [`docs/ARQUITECTURA-FRONTEND.md`](docs/ARQUITECTURA-FRONTEND.md) detalla la división equilibrada de las 8 pantallas entre 2 personas, el catálogo de componentes reutilizables y cómo está armada cada página (incluidos skeletons, estados vacíos y de error).
 
 ---
 
@@ -32,7 +34,7 @@ npm install @reduxjs/toolkit react-redux recharts lucide-react
 |---|---|
 | `src/app/layout.tsx` | `lang="es"`, metadatos de Quantia, fuentes **Plus Jakarta Sans** y **IBM Plex Mono** (`next/font/google`), y `<Providers>` dentro de `<Suspense>` (requerido por el prerender de Next 16 con Cache Components) |
 | `src/app/providers.tsx` | Client component que crea **una instancia del store por montaje/petición** (`useState` lazy) para no compartir JWT entre requests de SSR |
-| `src/app/globals.css` | Tokens de Tailwind v4 con la paleta del diseño (teal `#0F766E`, ámbar `#F59E0B`, fondos `#F7FAFA`, estados semánticos) y `prefers-reduced-motion` |
+| `src/app/globals.css` | Tokens de Tailwind v4 alineados al `DESIGN.md` de Stitch: paleta, escala tipográfica, grilla de 8px, radios, motion, `.skeleton-shimmer` y `prefers-reduced-motion` |
 | `src/store/index.ts` | `configureStore` con `auth`, `ui` y el reducer/middleware de `quantiaApi` + `setupListeners` (refetch al enfocar/ Reconectar) |
 | `src/store/api/quantiaApi.ts` | `createApi` con `fetchBaseQuery` apuntando a `NEXT_PUBLIC_API_URL` y `prepareHeaders` que inyecta `Bearer <JWT>` **desde memoria** |
 | `src/store/api/tags.ts` | `tagTypes` para invalidar caché entre endpoints relacionados |
@@ -45,7 +47,7 @@ npm install @reduxjs/toolkit react-redux recharts lucide-react
 
 ---
 
-## 2. Estructura de carpetas y contenido previsto
+## 2. Estructura de carpetas
 
 ```text
 frontend/
@@ -58,15 +60,15 @@ frontend/
 │   │   ├── layout.tsx            #   Layout raíz (fuentes, metadatos, Providers)
 │   │   ├── providers.tsx         #   Redux Provider + setupListeners
 │   │   ├── globals.css           #   Tailwind + tokens de diseño Quantia
-│   │   ├── page.tsx              #   /        → Inicio (hero, preview del gauge, CTAs, "Probar con datos de ejemplo")
-│   │   ├── login/                #   /login   → Login + acceso con cuenta demo + estados de error/loading
-│   │   ├── datos/                #   /datos   → Formulario guiado en 2 pasos (perfil + movimientos/CSV)
-│   │   ├── presupuesto/          #   /presupuesto → Topes por categoría, deudas/abonos, lista de supermercado + OCR de recibos
-│   │   ├── panel/                #   /panel   → Dashboard: gauge 0-100, KPIs, presupuestado vs. gastado, patrones, hábitos, cápsula educativa
-│   │   ├── movimientos/          #   /movimientos → Tabla filtrable con edición en línea
-│   │   ├── evolucion/            #   /evolucion → Gráficas comparativas mes a mes (Recharts)
-│   │   └── json/                 #   /json    → Inspector de la respuesta real de la API (copiar / descargar .json)
-│   │                             #   Nota: cada carpeta tiene .gitkeep hasta crear su page.tsx
+│   │   ├── page.tsx              # ✅ /        → Inicio (hero, preview del gauge, CTAs, "Probar con datos de ejemplo")
+│   │   ├── login/                # 🟡 /login   → Login + acceso con cuenta demo (Lote B)
+│   │   ├── datos/                # 🟡 /datos   → Formulario guiado en 2 pasos (Lote B)
+│   │   ├── presupuesto/          # ✅ /presupuesto → Topes, deudas/abonos, lista de supermercado + OCR
+│   │   ├── panel/                # ✅ /panel   → Dashboard: gauge, KPIs, barras, dona, patrones, cápsula educativa
+│   │   ├── movimientos/          # 🟡 /movimientos → Tabla filtrable con edición en línea (Lote B)
+│   │   ├── evolucion/            # 🟡 /evolucion → Gráficas comparativas mes a mes (Lote B)
+│   │   └── json/                 # ✅ /json    → Inspector de la respuesta real de la API (copiar / descargar .json)
+│   │                             #   ✅ = implementado en esta sesión · 🟡 = base lista, page.tsx pendiente (ver guía)
 │   │
 │   ├── components/               # Componentes reutilizables sin lógica de dominio
 │   │   ├── ui/                   #   Button, Input, Card, Badge, Chip, Tooltip educativo (?), Skeleton, Toast, SelectorSegmentado, CurrencyToggle
@@ -158,5 +160,8 @@ npm run lint                 # ESLint
 - [ ] Publicar `docs/openapi.yaml` y generar tipos en `src/types/` a partir del contrato real.
 - [ ] Completar `src/store/api/endpoints/` con los endpoints definitivos e invalidaciones por tags.
 - [ ] Implementar `SessionGuard`, `AppShell` y el manejo de `401` / expiración de JWT.
-- [ ] Construir las 8 pantallas siguiendo el prompt de diseño (Google Stitch) y los tokens de `globals.css`.
+- [x] Alinear tokens de `globals.css` con el sistema de diseño exportado (`design/stitch/quantia_sistema_de_dise_o.md`).
+- [x] Componentes base reutilizables, `AppShell` y pantallas del **Lote A** (`/`, `/panel`, `/presupuesto`, `/json`).
+- [ ] Implementar las 4 pantallas del **Lote B** (`/login`, `/datos`, `/movimientos`, `/evolucion`) según `docs/ARQUITECTURA-FRONTEND.md`.
+- [ ] Reemplazar `useDemoResource` + `DEMO_*` por los hooks definitivos de RTK Query.
 - [ ] Reemplazar assets del scaffold en `public/` por el isotipo e ilustraciones de Quantia.

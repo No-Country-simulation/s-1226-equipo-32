@@ -1,48 +1,241 @@
 @import "tailwindcss";
 
-/* Tokens de diseño de Quantia (ver prompt de Google Stitch y /docs). */
+/**
+ * Tokens del sistema de diseño de Quantia (fuente: design/stitch/quantia_sistema_de_dise_o.md).
+ * Los valores viven en variables CSS para poder alternar tema claro/oscuro
+ * sin llenar los componentes de clases `dark:*`.
+ */
 :root {
-  --background: #f7fafa;
-  --foreground: #0f172a;
+  --app-brand: #0f766e;
+  --app-brand-hover: #0d9488;
+  --app-brand-soft: #ccfbf1;
+  --app-brand-tint: #f0fdfa;
+  --app-accent: #f59e0b;
+  --app-accent-soft: #fef3c7;
+  --app-accent-ink: #78350f;
+
+  --app-surface: #f7fafa;
+  --app-card: #ffffff;
+  --app-subtle: #f0fdfa;
+  --app-line: #e6efef;
+  --app-outline: #d7e5e3;
+
+  --app-ink: #0f172a;
+  --app-ink-muted: #475569;
+  --app-ink-subtle: #64748b;
+
+  --app-success: #16a34a;
+  --app-success-soft: #dcfce7;
+  --app-success-ink: #14532d;
+  --app-warning: #f59e0b;
+  --app-warning-soft: #fef3c7;
+  --app-warning-ink: #78350f;
+  --app-danger: #ef4444;
+  --app-danger-soft: #fee2e2;
+  --app-danger-ink: #7f1d1d;
+
+  --app-chart-teal: #0f766e;
+  --app-chart-mint: #14b8a6;
+  --app-chart-amber: #f59e0b;
+  --app-chart-indigo: #6366f1;
+  --app-chart-orange: #f97316;
+  --app-chart-slate: #64748b;
+
+  --app-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --app-brand: #14b8a6;
+  --app-brand-hover: #0d9488;
+  --app-brand-soft: #123430;
+  --app-brand-tint: #123430;
+  --app-accent-soft: #3b2a0b;
+  --app-accent-ink: #fde68a;
+
+  --app-surface: #0b1211;
+  --app-card: #111b1a;
+  --app-subtle: #162422;
+  --app-line: #1e302e;
+  --app-outline: #2c423f;
+
+  --app-ink: #f1f5f9;
+  --app-ink-muted: #cbd5e1;
+  --app-ink-subtle: #94a3b8;
+
+  --app-success-soft: #14532d;
+  --app-success-ink: #dcfce7;
+  --app-warning-soft: #78350f;
+  --app-warning-ink: #fef3c7;
+  --app-danger-soft: #7f1d1d;
+  --app-danger-ink: #fee2e2;
+
+  --app-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 @theme inline {
-  --color-brand: #0f766e;
-  --color-brand-hover: #0d9488;
-  --color-brand-soft: #ccfbf1;
-  --color-brand-tint: #f0fdfa;
-  --color-accent: #f59e0b;
-  --color-accent-soft: #fef3c7;
-  --color-surface: #f7fafa;
-  --color-card: #ffffff;
-  --color-line: #e6efef;
-  --color-input: #d7e5e3;
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
-  --color-ink-subtle: #64748b;
-  --color-success: #16a34a;
-  --color-success-soft: #dcfce7;
-  --color-warning: #f59e0b;
-  --color-warning-soft: #fef3c7;
-  --color-danger: #ef4444;
-  --color-danger-soft: #fee2e2;
+  --color-brand: var(--app-brand);
+  --color-brand-hover: var(--app-brand-hover);
+  --color-brand-soft: var(--app-brand-soft);
+  --color-brand-tint: var(--app-brand-tint);
+  --color-accent: var(--app-accent);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-accent-ink: var(--app-accent-ink);
+
+  --color-surface: var(--app-surface);
+  --color-card: var(--app-card);
+  --color-subtle: var(--app-subtle);
+  --color-line: var(--app-line);
+  --color-outline: var(--app-outline);
+
+  --color-ink: var(--app-ink);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-ink-subtle: var(--app-ink-subtle);
+
+  --color-success: var(--app-success);
+  --color-success-soft: var(--app-success-soft);
+  --color-success-ink: var(--app-success-ink);
+  --color-warning: var(--app-warning);
+  --color-warning-soft: var(--app-warning-soft);
+  --color-warning-ink: var(--app-warning-ink);
+  --color-danger: var(--app-danger);
+  --color-danger-soft: var(--app-danger-soft);
+  --color-danger-ink: var(--app-danger-ink);
+
+  --color-chart-teal: var(--app-chart-teal);
+  --color-chart-mint: var(--app-chart-mint);
+  --color-chart-amber: var(--app-chart-amber);
+  --color-chart-indigo: var(--app-chart-indigo);
+  --color-chart-orange: var(--app-chart-orange);
+  --color-chart-slate: var(--app-chart-slate);
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
+  /* Escala tipográfica exacta del DESIGN.md de Stitch */
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 700;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 500;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.1px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 400;
+
+  /* Alias cortos usados por los componentes base */
+  --text-h1: var(--text-headline-lg);
+  --text-h1--line-height: var(--text-headline-lg--line-height);
+  --text-h1--letter-spacing: var(--text-headline-lg--letter-spacing);
+  --text-h2: var(--text-headline-md);
+  --text-h2--line-height: var(--text-headline-md--line-height);
+  --text-h2--letter-spacing: var(--text-headline-md--letter-spacing);
+  --text-h3: var(--text-title-lg);
+  --text-h3--line-height: var(--text-title-lg--line-height);
+  --text-h3--letter-spacing: var(--text-title-lg--letter-spacing);
+  --text-body: var(--text-body-lg);
+  --text-body--line-height: var(--text-body-lg--line-height);
+  --text-label: var(--text-label-lg);
+  --text-label--line-height: var(--text-label-lg--line-height);
+  --text-mono: var(--text-mono-md);
+  --text-mono--line-height: var(--text-mono-md--line-height);
+
+  /* En Tailwind v4 `max-w-*` resuelve --max-width antes que --spacing.
+     Sin estas variables, --spacing-sm/md/2xl (tokens del diseño) sobreescriben
+     los anchos nombrados y dejan max-w-sm en 8px, max-w-md en 12px, etc. */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 42rem;
+  --max-width-3xl: 48rem;
+  --max-width-4xl: 56rem;
+  --max-width-5xl: 64rem;
+
+  /* Grid de 8px del DESIGN.md (p-xl = 24px, p-2xl = 32px, ...) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+
+  /* Formas: 16px tarjetas, 10px controles, 12px paneles internos */
+  --radius-default: 10px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-card: 16px;
   --radius-control: 10px;
+  --radius-inner: 12px;
+
+  /* Motion del DESIGN.md (Tailwind v4: --transition-duration-* y --transition-timing-function-*) */
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 260ms;
+  --transition-duration-surface-exit: 180ms;
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  --shadow-card: var(--app-shadow-card);
 }
 
 body {
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--app-surface);
+  color: var(--app-ink);
   font-family: var(--font-sans);
 }
 
-/* Alineación tabular para montos y KPIs */
+/* Montos, porcentajes y puntajes alineados verticalmente */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Shimmer para skeletons de carga (design system: 1.6s infinite) */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--app-line) 25%, var(--app-subtle) 50%, var(--app-line) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

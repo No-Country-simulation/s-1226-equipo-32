@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Resultados (/panel) — Quantia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D9488',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#0F766E',
+        'primary-subtle': '#F0FDFA',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'surface': '#F7FAFA',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0FDFA',
+        'surface-container': '#E6EFEF',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#D7E5E3',
+        'outline-variant': '#E6EFEF',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'chart-teal': '#0F766E',
+        'chart-mint': '#14B8A6',
+        'chart-amber': '#F59E0B',
+        'chart-indigo': '#6366F1',
+        'chart-orange': '#F97316',
+        'chart-slate': '#64748B',
+        'dark-surface': '#0B1211',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-container-lowest': '#111B1A',
+        'dark-surface-container-low': '#162422',
+        'dark-surface-container': '#1E2F2D',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-muted': '#94A3B8',
+        'dark-outline': '#2C423F',
+        'dark-outline-variant': '#1E302E',
+        'dark-primary-subtle': '#123430',
+        'dark-on-primary-subtle': '#CCFBF1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        '5xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Collapsible Sidebar (240px <-> 76px) -->
+    <aside id="app-sidebar" class="hidden md:flex md:w-[240px] md:shrink-0 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-outline-variant dark:border-dark-outline-variant min-h-[1024px] flex-col justify-between p-lg transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../inicio/Inicio.html" title="Quantia" class="flex items-center gap-md px-sm py-xs rounded">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+              <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+              <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="sidebar-label font-headline text-title-lg text-on-surface dark:text-dark-on-surface">Quantia</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" aria-label="Colapsar barra lateral" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface cursor-pointer shrink-0">
+            <span id="sidebar-chevron" class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Menú principal" class="flex flex-col gap-xs">
+          <a href="../inicio/Inicio.html" title="Inicio" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">home</span>
+            <span class="sidebar-label">Inicio</span>
+          </a>
+          <a href="../panel-resultados/PanelDeResultados.html" title="Panel" aria-current="page" class="nav-item relative flex items-center gap-md px-md py-md rounded text-body-md bg-primary-subtle dark:bg-dark-primary-subtle text-primary dark:text-dark-on-primary-subtle font-semibold transition-colors duration-state-change">
+            <span aria-hidden="true" class="collapsed-active-dot hidden w-1.5 h-5 rounded-full bg-primary dark:bg-chart-mint absolute left-0.5 top-1/2 -translate-y-1/2"></span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Panel</span>
+          </a>
+          <a href="../mis-datos/MisDatos.html" title="Mis Datos" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">edit_note</span>
+            <span class="sidebar-label">Mis Datos</span>
+          </a>
+          <a href="../presupuesto-listas/PresupuestoYListas.html" title="Presupuesto y Listas" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">checklist</span>
+            <span class="sidebar-label">Presupuesto y Listas</span>
+          </a>
+          <a href="../movimientos/Movimientos.html" title="Movimientos" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label">Movimientos</span>
+          </a>
+          <a href="../evolucion/Evolucion.html" title="Evolución" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">trending_up</span>
+            <span class="sidebar-label">Evolución</span>
+          </a>
+          <a href="../resultado-json/ResultadoJson.html" title="Resultado JSON" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">data_object</span>
+            <span class="sidebar-label">Resultado JSON</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <button type="button" onclick="toggleTheme()" title="Cambiar tema" class="nav-item flex items-center gap-sm px-md py-sm rounded text-label-lg font-label text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface cursor-pointer transition-colors duration-state-change">
+          <span class="theme-icon material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dark_mode</span>
+          <span class="sidebar-label">Tema oscuro</span>
+        </button>
+        <div class="flex items-center gap-md px-sm">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0">VM</div>
+          <div class="sidebar-label min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Valeria Mendoza</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted dark:text-dark-muted">Multimoneda • NIO/USD</p>
+          </div>
+        </div>
+        <a href="../login/Login.html" title="Cerrar sesión" class="nav-item flex items-center gap-sm px-md py-sm rounded text-label-lg font-label text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="md:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-lg h-[60px] flex items-center justify-between dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+      <a href="../inicio/Inicio.html" class="flex items-center gap-sm">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+          <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+          <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface dark:text-dark-on-surface">Quantia</span>
+      </a>
+      <span class="font-label text-label-sm text-on-warning-container bg-warning-container px-md py-xs rounded-full">72/100</span>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 min-w-0 p-lg md:p-2xl pb-5xl md:pb-2xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-2xl">
+        <!-- Header with Time Horizon & Global Currency Switcher -->
+        <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface dark:text-dark-on-surface">Panel de Resultados</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Diagnóstico actualizado vía API REST • Diciembre 2026</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <!-- Segmented Time Horizon -->
+            <div class="inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant p-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant" role="group" aria-label="Horizonte temporal">
+              <button type="button" onclick="setHorizon(&#39;Diario&#39;, this)" class="horizon-btn px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer dark:text-dark-on-surface-variant">Diario</button>
+              <button type="button" onclick="setHorizon(&#39;Semanal&#39;, this)" class="horizon-btn px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer dark:text-dark-on-surface-variant">Semanal</button>
+              <button type="button" onclick="setHorizon(&#39;Quincenal&#39;, this)" class="horizon-btn px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer dark:text-dark-on-surface-variant">Quincenal</button>
+              <button type="button" onclick="setHorizon(&#39;Mensual&#39;, this)" class="horizon-btn px-md py-xs rounded-full font-label text-label-sm bg-primary text-on-primary cursor-pointer">Mensual</button>
+            </div>
+
+            <!-- Global Currency Toggle -->
+            <div class="inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant p-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant" role="group" aria-label="Moneda global">
+              <button type="button" onclick="setCurrency(&#39;NIO&#39;)" id="cur-nio" class="px-md py-xs rounded-full font-label text-label-sm bg-primary text-on-primary cursor-pointer">NIO C$</button>
+              <button type="button" onclick="setCurrency(&#39;USD&#39;)" id="cur-usd" class="px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer dark:text-dark-on-surface-variant">USD $</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Hero Row: Gauge 0-100 + Cápsula Educativa Financiera -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+          <!-- Hero Gauge Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl md:p-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row items-center gap-xl dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="shrink-0">
+              <svg viewBox="0 0 220 130" class="w-[210px]" role="img" aria-label="Puntaje de salud financiera 72 de 100">
+                <path d="M 20 112 A 90 90 0 0 1 200 112" fill="none" class="stroke-outline-variant dark:stroke-dark-outline" stroke-width="16" stroke-linecap="round"></path>
+                <path d="M 20 112 A 90 90 0 0 1 200 112" fill="none" class="stroke-primary dark:stroke-chart-mint" stroke-width="16" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="79.2"></path>
+                <text x="110" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="38" font-weight="700" class="tabular-nums fill-on-surface dark:fill-dark-on-surface">72</text>
+                <text x="110" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="500" class="fill-muted dark:fill-dark-muted">Puntaje 0–100</text>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>
+                  <span>En observación</span>
+                </span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums dark:text-dark-on-surface-variant">Probabilidad asociada: 78%</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Tu salud financiera es estable, con margen de mejora</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty dark:text-dark-on-surface-variant">
+                Tus ingresos cubren tus gastos esenciales y mantienes un ahorro positivo del 18.5%, pero tus suscripciones y gastos hormiga están frenando tu fondo de emergencia.
+              </p>
+            </div>
+          </article>
+
+          <!-- Cápsula Educativa Financiera -->
+          <article class="lg:col-span-5 bg-accent-container border border-outline-variant rounded-lg p-xl md:p-2xl flex flex-col justify-between gap-md dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest text-on-accent-container font-label text-label-sm dark:bg-dark-surface-container-lowest">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lightbulb</span>
+                  Cápsula Educativa Financiera
+                </span>
+                <span class="font-label text-label-sm text-on-accent-container">Aprende en 1 min</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-accent-container">La regla del 50/30/20 aplicada a tus quincenas</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-accent-container text-pretty">
+                Actualmente destinas 32% a gastos no esenciales. Si reduces tus cafés y entregas a domicilio en C$ 1,200 al mes, alcanzarás tu meta de emergencia 4 meses antes.
+              </p>
+            </div>
+            <a href="../presupuesto-listas/PresupuestoYListas.html" class="inline-flex items-center gap-xs font-label text-label-lg text-on-accent-container underline underline-offset-4">
+              <span>Ajustar mi presupuesto</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </section>
+
+        <!-- KPI Row (5 cards with educational "?" tooltips) -->
+        <section aria-label="Indicadores clave" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-lg">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs relative dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Ingreso</span>
+              <button type="button" title="Total de ingresos netos en el horizonte seleccionado" aria-label="Explicación de ingreso" class="w-6 h-6 rounded-full bg-surface text-muted hover:text-primary flex items-center justify-center font-label text-label-sm cursor-pointer">?</button>
+            </div>
+            <p id="kpi-income" class="font-headline text-title-lg text-on-surface tabular-nums dark:text-dark-on-surface">C$ 32,500.00</p>
+            <span class="font-label text-label-sm text-on-success-container">Base estable</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Gastos totales</span>
+              <button type="button" title="Suma de todos tus egresos clasificados en el periodo" aria-label="Explicación de gastos totales" class="w-6 h-6 rounded-full bg-surface text-muted hover:text-primary flex items-center justify-center font-label text-label-sm cursor-pointer">?</button>
+            </div>
+            <p id="kpi-expenses" class="font-headline text-title-lg text-on-surface tabular-nums dark:text-dark-on-surface">C$ 26,480.00</p>
+            <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">81.5% del ingreso</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Ahorro estimado</span>
+              <button type="button" title="Diferencia disponible entre tus ingresos y tus gastos" aria-label="Explicación de ahorro estimado" class="w-6 h-6 rounded-full bg-surface text-muted hover:text-primary flex items-center justify-center font-label text-label-sm cursor-pointer">?</button>
+            </div>
+            <p id="kpi-savings" class="font-headline text-title-lg text-primary tabular-nums">C$ 6,020.00</p>
+            <span class="font-label text-label-sm text-on-success-container">+8% vs. mes anterior</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Deuda / Ingreso</span>
+              <button type="button" title="Porcentaje de tu ingreso mensual comprometido en cuotas de deuda. Ideal: menor al 30%." aria-label="Explicación de relación deuda ingreso" class="w-6 h-6 rounded-full bg-surface text-muted hover:text-primary flex items-center justify-center font-label text-label-sm cursor-pointer">?</button>
+            </div>
+            <p class="font-headline text-title-lg text-on-surface tabular-nums dark:text-dark-on-surface">24.6%</p>
+            <span class="font-label text-label-sm text-on-warning-container">Zona moderada</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Esencial vs. No esencial</span>
+              <button type="button" title="Proporción entre necesidades básicas (vivienda, comida) y deseos/ocio" aria-label="Explicación de esencial vs no esencial" class="w-6 h-6 rounded-full bg-surface text-muted hover:text-primary flex items-center justify-center font-label text-label-sm cursor-pointer">?</button>
+            </div>
+            <p class="font-headline text-title-lg text-on-surface tabular-nums dark:text-dark-on-surface">68% / 32%</p>
+            <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Meta ideal: 70% / 30%</span>
+          </article>
+        </section>
+
+        <!-- Charts Row: Bar Chart (Presupuestado vs Gastado) + Donut Chart (Distribución) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+          <!-- Bar Chart -->
+          <article class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Presupuestado vs. Gastado real</h2>
+              <div class="flex items-center gap-lg font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-outline dark:bg-dark-outline inline-block"></span> Presupuestado</span>
+                <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-chart-teal inline-block"></span> Gastado real</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <div class="grid grid-cols-12 items-center gap-md">
+                <span class="col-span-3 font-body text-body-md text-on-surface dark:text-dark-on-surface">Vivienda</span>
+                <div class="col-span-7 flex flex-col gap-xs">
+                  <div class="h-3 bg-outline dark:bg-dark-outline rounded-full" style="width: 92%"></div>
+                  <div class="h-3 bg-chart-teal rounded-full" style="width: 86%"></div>
+                </div>
+                <span class="col-span-2 text-right font-label text-label-sm tabular-nums text-on-surface-variant dark:text-dark-on-surface-variant">C$ 10,250</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-md">
+                <span class="col-span-3 font-body text-body-md text-on-surface dark:text-dark-on-surface">Alimentación</span>
+                <div class="col-span-7 flex flex-col gap-xs">
+                  <div class="h-3 bg-outline dark:bg-dark-outline rounded-full" style="width: 72%"></div>
+                  <div class="h-3 bg-chart-amber rounded-full" style="width: 64%"></div>
+                </div>
+                <span class="col-span-2 text-right font-label text-label-sm tabular-nums text-on-surface-variant dark:text-dark-on-surface-variant">C$ 7,040</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-md">
+                <span class="col-span-3 font-body text-body-md text-on-surface dark:text-dark-on-surface">Transporte</span>
+                <div class="col-span-7 flex flex-col gap-xs">
+                  <div class="h-3 bg-outline dark:bg-dark-outline rounded-full" style="width: 40%"></div>
+                  <div class="h-3 bg-chart-mint rounded-full" style="width: 34%"></div>
+                </div>
+                <span class="col-span-2 text-right font-label text-label-sm tabular-nums text-on-surface-variant dark:text-dark-on-surface-variant">C$ 3,200</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-md">
+                <span class="col-span-3 font-body text-body-md text-on-surface dark:text-dark-on-surface">Suscripciones</span>
+                <div class="col-span-7 flex flex-col gap-xs">
+                  <div class="h-3 bg-outline dark:bg-dark-outline rounded-full" style="width: 22%"></div>
+                  <div class="h-3 bg-chart-orange rounded-full" style="width: 28%"></div>
+                </div>
+                <span class="col-span-2 text-right font-label text-label-sm tabular-nums text-on-error-container font-semibold">C$ 1,740</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Donut Chart -->
+          <article class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Distribución de gastos</h2>
+            <div class="flex flex-col sm:flex-row items-center gap-xl my-auto">
+              <svg viewBox="0 0 160 160" class="w-[150px] h-[150px] shrink-0" role="img" aria-label="Gráfica dona de distribución de gastos">
+                <circle cx="80" cy="80" r="56" fill="none" class="stroke-chart-teal dark:stroke-primary-hover" stroke-width="24" stroke-dasharray="137 352" stroke-dashoffset="0" transform="rotate(-90 80 80)"></circle>
+                <circle cx="80" cy="80" r="56" fill="none" class="stroke-chart-mint" stroke-width="24" stroke-dasharray="95 352" stroke-dashoffset="-137" transform="rotate(-90 80 80)"></circle>
+                <circle cx="80" cy="80" r="56" fill="none" class="stroke-chart-amber" stroke-width="24" stroke-dasharray="56 352" stroke-dashoffset="-232" transform="rotate(-90 80 80)"></circle>
+                <circle cx="80" cy="80" r="56" fill="none" class="stroke-chart-indigo" stroke-width="24" stroke-dasharray="64 352" stroke-dashoffset="-288" transform="rotate(-90 80 80)"></circle>
+                <text x="80" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" class="fill-on-surface dark:fill-dark-on-surface">100%</text>
+              </svg>
+              <ul class="flex flex-col gap-sm w-full font-body text-body-md">
+                <li class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-chart-teal"></span>Vivienda</span><span class="tabular-nums font-semibold">39%</span></li>
+                <li class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-chart-mint"></span>Alimentación</span><span class="tabular-nums font-semibold">27%</span></li>
+                <li class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-chart-amber"></span>Transporte</span><span class="tabular-nums font-semibold">16%</span></li>
+                <li class="flex items-center justify-between gap-sm"><span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-chart-indigo"></span>Otros / Ocio</span><span class="tabular-nums font-semibold">18%</span></li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <!-- Patrones, Hábitos & Recomendaciones -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Patrones detectados + Hábitos -->
+          <div class="lg:col-span-7 flex flex-col gap-xl">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-md dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Patrones detectados</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="p-md rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-primary block">Gastos hormiga</span>
+                  <p class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface">C$ 1,850.00 en 14 compras pequeñas</p>
+                </div>
+                <div class="p-md rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-primary block">Días pico</span>
+                  <p class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Viernes y sábados (+42% gasto)</p>
+                </div>
+                <div class="p-md rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-primary block">Gastos recurrentes</span>
+                  <p class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface">5 pagos fijos mensuales</p>
+                </div>
+                <div class="p-md rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-primary block">Suscripciones</span>
+                  <p class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface">3 activas (C$ 1,740.00 / mes)</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Hábitos en 2 columnas -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] grid grid-cols-1 sm:grid-cols-2 gap-xl dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-sm">
+                <h3 class="font-title text-title-lg text-on-success-container flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">thumb_up</span>
+                  Hábitos positivos
+                </h3>
+                <ul class="flex flex-col gap-sm font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+                  <li>• Pagas tu vivienda dentro de los primeros 5 días del mes.</li>
+                  <li>• Mantienes un ahorro constante cada quincena.</li>
+                </ul>
+              </div>
+              <div class="flex flex-col gap-sm">
+                <h3 class="font-title text-title-lg text-on-error-container flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error_outline</span>
+                  Hábitos de riesgo
+                </h3>
+                <ul class="flex flex-col gap-sm font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+                  <li>• Compras impulsivas de fin de semana sin presupuesto asignado.</li>
+                  <li>• Uso frecuente de tarjeta de crédito en suscripciones en USD.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recomendaciones priorizadas -->
+          <article class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-md dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Recomendaciones priorizadas</h2>
+
+            <div class="p-md rounded-md bg-surface border border-outline-variant flex flex-col gap-xs dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Prioridad Alta</span>
+                <span class="font-label text-label-sm text-muted tabular-nums">Ahorro: C$ 960/mes</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Cancela o pausa 1 suscripción de streaming duplicada y define un tope semanal de cafés.</p>
+            </div>
+
+            <div class="p-md rounded-md bg-surface border border-outline-variant flex flex-col gap-xs dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Prioridad Media</span>
+                <span class="font-label text-label-sm text-muted tabular-nums">+12% meta</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Automatiza el traslado de C$ 3,000 por quincena a tu fondo de emergencia.</p>
+            </div>
+
+            <div class="p-md rounded-md bg-surface border border-outline-variant flex flex-col gap-xs dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Prioridad Baja</span>
+                <span class="font-label text-label-sm text-muted">Educación</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Usa la lista de supermercado inteligente antes de ir de compras para evitar compras duplicadas.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Navegación móvil" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-5 h-[64px] dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+      <a href="../panel-resultados/PanelDeResultados.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary font-semibold">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">Panel</span>
+      </a>
+      <a href="../mis-datos/MisDatos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+        <span class="font-label text-label-sm">Datos</span>
+      </a>
+      <a href="../presupuesto-listas/PresupuestoYListas.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+        <span class="font-label text-label-sm">Metas</span>
+      </a>
+      <a href="../movimientos/Movimientos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm">Gastos</span>
+      </a>
+      <a href="../evolucion/Evolucion.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+        <span class="font-label text-label-sm">Evolución</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let currentCurrency = 'NIO';
+    let currentHorizon = 'Mensual';
+    const dataMap = {
+      Mensual: { income: 32500, expenses: 26480, savings: 6020 },
+      Quincenal: { income: 16250, expenses: 13240, savings: 3010 },
+      Semanal: { income: 8125, expenses: 6620, savings: 1505 },
+      Diario: { income: 1083.33, expenses: 882.67, savings: 200.66 }
+    };
+    function formatMoney(val) {
+      if (currentCurrency === 'NIO') {
+        return 'C$ ' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return '$ ' + (val / 36.62).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function renderKPIs() {
+      const d = dataMap[currentHorizon];
+      document.getElementById('kpi-income').textContent = formatMoney(d.income);
+      document.getElementById('kpi-expenses').textContent = formatMoney(d.expenses);
+      document.getElementById('kpi-savings').textContent = formatMoney(d.savings);
+    }
+    function setCurrency(c) {
+      currentCurrency = c;
+      document.getElementById('cur-nio').className = c === 'NIO'
+        ? 'px-md py-xs rounded-full font-label text-label-sm bg-primary text-on-primary cursor-pointer'
+        : 'px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer';
+      document.getElementById('cur-usd').className = c === 'USD'
+        ? 'px-md py-xs rounded-full font-label text-label-sm bg-primary text-on-primary cursor-pointer'
+        : 'px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer';
+      renderKPIs();
+    }
+    function setHorizon(h, el) {
+      currentHorizon = h;
+      document.querySelectorAll('.horizon-btn').forEach(b => {
+        b.className = 'horizon-btn px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer';
+      });
+      el.className = 'horizon-btn px-md py-xs rounded-full font-label text-label-sm bg-primary text-on-primary cursor-pointer';
+      renderKPIs();
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.querySelectorAll('.theme-icon').forEach(el => {
+        el.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+      document.querySelectorAll('button[onclick="toggleTheme()"] .sidebar-label').forEach(el => {
+        el.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
+      });
+    }
+    function toggleSidebar() {
+      const aside = document.getElementById('app-sidebar');
+      if (!aside) return;
+      const collapsed = aside.classList.toggle('md:w-[76px]');
+      aside.classList.toggle('md:w-[240px]', !collapsed);
+      aside.classList.toggle('p-lg', !collapsed);
+      aside.classList.toggle('p-sm', collapsed);
+      const headerRow = aside.querySelector(':scope > div > div:first-child');
+      if (headerRow) {
+        headerRow.classList.toggle('flex-col', collapsed);
+        headerRow.classList.toggle('justify-between', !collapsed);
+      }
+      aside.querySelectorAll('.sidebar-label').forEach(el => {
+        el.classList.toggle('hidden', collapsed);
+      });
+      aside.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('justify-center', collapsed);
+        el.classList.toggle('px-md', !collapsed);
+        el.classList.toggle('px-sm', collapsed);
+      });
+      aside.querySelectorAll('.collapsed-active-dot').forEach(el => {
+        el.classList.toggle('hidden', !collapsed);
+      });
+      const activeItem = aside.querySelector('a[aria-current="page"]');
+      if (activeItem) {
+        activeItem.classList.toggle('ring-1', collapsed);
+        activeItem.classList.toggle('ring-primary/40', collapsed);
+        activeItem.classList.toggle('dark:ring-chart-mint/50', collapsed);
+      }
+      const chev = document.getElementById('sidebar-chevron');
+      if (chev) chev.textContent = collapsed ? 'chevron_right' : 'chevron_left';
+    }
+  </script>
+
+
+</body></html>

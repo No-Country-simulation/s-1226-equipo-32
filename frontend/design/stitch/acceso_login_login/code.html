@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso / Login (/login) — Quantia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D9488',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#0F766E',
+        'primary-subtle': '#F0FDFA',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'surface': '#F7FAFA',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0FDFA',
+        'surface-container': '#E6EFEF',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#D7E5E3',
+        'outline-variant': '#E6EFEF',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'chart-teal': '#0F766E',
+        'chart-mint': '#14B8A6',
+        'chart-amber': '#F59E0B',
+        'chart-indigo': '#6366F1',
+        'chart-orange': '#F97316',
+        'chart-slate': '#64748B',
+        'dark-surface': '#0B1211',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-container-lowest': '#111B1A',
+        'dark-surface-container-low': '#162422',
+        'dark-surface-container': '#1E2F2D',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-muted': '#94A3B8',
+        'dark-outline': '#2C423F',
+        'dark-outline-variant': '#1E302E',
+        'dark-primary-subtle': '#123430',
+        'dark-on-primary-subtle': '#CCFBF1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        '5xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton-shimmer { background: linear-gradient(90deg, #E6EFEF 25%, #F0FDFA 50%, #E6EFEF 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col lg:grid lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Column: Quantia Branding, Message, Illustration & Value Points -->
+    <section class="lg:col-span-6 bg-primary-subtle dark:bg-dark-primary-subtle border-b lg:border-b-0 lg:border-r border-outline-variant dark:border-dark-outline-variant p-xl md:p-3xl lg:p-4xl flex flex-col justify-between gap-2xl">
+      <div class="flex items-center justify-between gap-md">
+        <a href="../inicio/Inicio.html" class="inline-flex items-center gap-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+            <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+            <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface dark:text-dark-on-surface tracking-tight">Quantia</span>
+        </a>
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary cursor-pointer">
+            <span class="theme-icon material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../inicio/Inicio.html" class="font-label text-label-sm text-primary dark:text-dark-on-primary-subtle hover:underline">Volver al inicio</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xl max-w-lg mx-auto lg:mx-0">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface text-balance dark:text-dark-on-surface">
+          Tu salud financiera, clara y en un solo lugar
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty dark:text-dark-on-surface-variant">
+          Inicia sesión para consultar tu puntaje, presupuestos por categoría y recomendaciones educativas personalizadas. Cada cuenta mantiene sus datos completamente aislados.
+        </p>
+
+        <!-- Soft Growth / Savings Illustration -->
+        <div class="hidden md:block bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <svg viewBox="0 0 380 150" class="w-full" role="img" aria-label="Ilustración de crecimiento financiero y ahorro">
+            <rect x="12" y="18" width="356" height="114" rx="12" fill="#F0FDFA"></rect>
+            <line x1="36" y1="108" x2="344" y2="108" stroke="#D7E5E3" stroke-width="2"></line>
+            <rect x="54" y="76" width="28" height="32" rx="6" fill="#CCFBF1"></rect>
+            <rect x="102" y="60" width="28" height="48" rx="6" fill="#14B8A6"></rect>
+            <rect x="150" y="44" width="28" height="64" rx="6" fill="#0F766E"></rect>
+            <path d="M 54 70 Q 110 42 186 30" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="186" cy="30" r="6" fill="#F59E0B"></circle>
+            <rect x="216" y="34" width="132" height="58" rx="10" fill="#FFFFFF" stroke="#E6EFEF"></rect>
+            <text x="230" y="57" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Cuenta protegida</text>
+            <text x="230" y="78" fill="#0F766E" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">NIO C$ • USD $</text>
+          </svg>
+        </div>
+
+        <ul class="hidden md:flex flex-col gap-md">
+          <li class="flex items-center gap-md text-body-md text-on-surface dark:text-dark-on-surface">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            </span>
+            <span>Aislamiento estricto por usuario y sesión JWT segura.</span>
+          </li>
+          <li class="flex items-center gap-md text-body-md text-on-surface dark:text-dark-on-surface">
+            <span class="w-7 h-7 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            </span>
+            <span>Diagnóstico de salud 0–100 y cápsulas educativas diarias.</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="hidden lg:block font-label text-label-sm text-muted">Quantia • Producto fintech educativo para Latinoamérica</p>
+    </section>
+
+    <!-- Right Column: Login Card -->
+    <main class="lg:col-span-6 flex items-center justify-center p-lg md:p-3xl">
+      <div class="w-full max-w-md flex flex-col gap-lg">
+        <!-- Session Verification Skeleton (hidden by default, toggleable for demo) -->
+        <div id="session-skeleton" hidden class="bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant" aria-label="Verificando sesión">
+          <div class="flex items-center justify-between">
+            <div class="h-6 w-40 rounded skeleton-shimmer"></div>
+            <span class="font-label text-label-sm text-primary">Verificando sesión...</span>
+          </div>
+          <div class="h-[44px] w-full rounded skeleton-shimmer"></div>
+          <div class="h-[44px] w-full rounded skeleton-shimmer"></div>
+          <div class="h-[44px] w-full rounded skeleton-shimmer"></div>
+        </div>
+
+        <!-- Login Form Card -->
+        <article id="login-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl md:p-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-xl dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <header class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Inicia sesión en Quantia</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Accede a tu panel financiero o prueba la cuenta demo.</p>
+          </header>
+
+          <!-- Credential Error Alert (hidden by default) -->
+          <div id="auth-error" hidden role="alert" class="p-md rounded-md bg-error-container text-on-error-container flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+            <span class="font-body text-body-md">Correo o contraseña incorrectos</span>
+          </div>
+
+          <form onsubmit="handleLogin(event)" class="flex flex-col gap-lg" novalidate>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Correo o usuario</span>
+              <input id="login-email" type="text" value="valeria@quantia.app" placeholder="tu@correo.com" required class="h-[44px] w-full rounded border border-outline bg-surface-container-lowest px-lg text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none dark:bg-dark-surface-container-lowest dark:text-dark-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Contraseña</span>
+                <a href="#" onclick="return false;" class="font-label text-label-sm text-primary hover:underline">¿Olvidaste tu contraseña?</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="login-pass" type="password" value="••••••••••••" placeholder="Ingresa tu contraseña" required class="h-[44px] w-full rounded border border-outline bg-surface-container-lowest pl-lg pr-3xl text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none dark:bg-dark-surface-container-lowest dark:text-dark-on-surface">
+                <button type="button" onclick="togglePass()" aria-label="Mostrar u ocultar contraseña" class="absolute right-xs w-[40px] h-[40px] inline-flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface cursor-pointer dark:text-dark-on-surface-variant">
+                  <span id="pass-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <div class="flex flex-col gap-md pt-xs">
+              <button id="submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-xl rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+                <span id="submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar sesión</span>
+              </button>
+
+              <a href="../panel-resultados/PanelDeResultados.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-xl rounded bg-surface-container-lowest text-primary border border-primary hover:bg-primary-subtle transition-colors duration-state-change dark:bg-dark-surface-container-lowest">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar con cuenta demo</span>
+              </a>
+            </div>
+          </form>
+
+          <footer class="pt-md border-t border-outline-variant flex flex-col gap-sm dark:border-dark-outline-variant">
+            <div class="flex items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Sesión segura. Tus datos son privados.</span>
+            </div>
+            <div class="flex items-center justify-center gap-md">
+              <button type="button" onclick="toggleErrorState()" class="font-label text-label-sm text-muted hover:text-on-surface underline cursor-pointer">Simular error</button>
+              <button type="button" onclick="toggleSkeletonState()" class="font-label text-label-sm text-muted hover:text-on-surface underline cursor-pointer">Simular verificación</button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function togglePass() {
+      const inp = document.getElementById('login-pass');
+      const icon = document.getElementById('pass-icon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      const err = document.getElementById('auth-error');
+      const btn = document.getElementById('submit-btn');
+      const lbl = document.getElementById('submit-label');
+      if (!email || !pass) {
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+      btn.disabled = true;
+      lbl.textContent = 'Verificando...';
+      setTimeout(() => {
+        window.location.href = '../panel-resultados/PanelDeResultados.html';
+      }, 600);
+    }
+    function toggleErrorState() {
+      const err = document.getElementById('auth-error');
+      err.hidden = !err.hidden;
+    }
+    function toggleSkeletonState() {
+      const sk = document.getElementById('session-skeleton');
+      const card = document.getElementById('login-card');
+      sk.hidden = false;
+      card.hidden = true;
+      setTimeout(() => {
+        sk.hidden = true;
+        card.hidden = false;
+      }, 1200);
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.querySelectorAll('.theme-icon').forEach(el => {
+        el.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+    }
+  </script>
+
+
+</body></html>
