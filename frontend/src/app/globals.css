@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Tokens de diseño de Quantia (ver prompt de Google Stitch y /docs). */
+:root {
+  --background: #f7fafa;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-brand: #0f766e;
+  --color-brand-hover: #0d9488;
+  --color-brand-soft: #ccfbf1;
+  --color-brand-tint: #f0fdfa;
+  --color-accent: #f59e0b;
+  --color-accent-soft: #fef3c7;
+  --color-surface: #f7fafa;
+  --color-card: #ffffff;
+  --color-line: #e6efef;
+  --color-input: #d7e5e3;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #ef4444;
+  --color-danger-soft: #fee2e2;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Alineación tabular para montos y KPIs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
