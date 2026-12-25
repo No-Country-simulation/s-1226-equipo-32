@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  backend-api:
+    build:
+      context: ..
+      dockerfile: backend-api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - DB_URL=jdbc:postgresql://postgres:5432/quantia
+      - DB_USERNAME=quantia
+      - DB_PASSWORD=quantia123
+    depends_on:
+      - postgres
+    networks:
+      - quantia-net
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: quantia
+      POSTGRES_USER: quantia
+      POSTGRES_PASSWORD: quantia123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - quantia-net
+
+volumes:
+  postgres_data:
+
+networks:
+  quantia-net:
+    driver: bridge
