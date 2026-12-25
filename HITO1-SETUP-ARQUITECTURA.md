@@ -67,7 +67,7 @@ backend-api/
 
 ---
 
-## 3. Qué hace cada archivo (explicación para persona externa)
+## 3. Qué hace cada archivo?
 
 ### 3.1 Punto de entrada y configuración
 
@@ -174,7 +174,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 ## 6. Qué falta (próximos hitos)
 
-Este Hito 1 sienta las bases. Los siguientes hitos (según el cronograma en `DocsPersonales/backend-todo.md`) serán:
+Este Hito 1 sienta las bases. Los siguientes hitos serán:
 
 1. **Hito 2 (Días 3–4):** Autenticación JWT + Spring Security + cuenta demo preconfigurada.
 2. **Hito 3 (Día 5):** CRUDs de presupuestos, deudas y listas de compras + lógica contable de Margen Libre.
