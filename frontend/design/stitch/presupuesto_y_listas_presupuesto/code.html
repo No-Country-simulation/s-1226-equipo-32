@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presupuesto y Listas (/presupuesto) — Quantia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D9488',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#0F766E',
+        'primary-subtle': '#F0FDFA',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'surface': '#F7FAFA',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0FDFA',
+        'surface-container': '#E6EFEF',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#D7E5E3',
+        'outline-variant': '#E6EFEF',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'chart-teal': '#0F766E',
+        'chart-mint': '#14B8A6',
+        'chart-amber': '#F59E0B',
+        'chart-indigo': '#6366F1',
+        'chart-orange': '#F97316',
+        'chart-slate': '#64748B',
+        'dark-surface': '#0B1211',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-container-lowest': '#111B1A',
+        'dark-surface-container-low': '#162422',
+        'dark-surface-container': '#1E2F2D',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-muted': '#94A3B8',
+        'dark-outline': '#2C423F',
+        'dark-outline-variant': '#1E302E',
+        'dark-primary-subtle': '#123430',
+        'dark-on-primary-subtle': '#CCFBF1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        '5xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <!-- Toast notification -->
+  <div id="toast" hidden role="status" class="fixed top-lg right-lg z-50 bg-primary text-on-primary px-lg py-md rounded-md shadow-lg flex items-center gap-sm">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-label text-label-lg">Abono registrado</span>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Collapsible Sidebar (240px <-> 76px) -->
+    <aside id="app-sidebar" class="hidden md:flex md:w-[240px] md:shrink-0 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-outline-variant dark:border-dark-outline-variant min-h-[1024px] flex-col justify-between p-lg transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../inicio/Inicio.html" title="Quantia" class="flex items-center gap-md px-sm py-xs rounded">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+              <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+              <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="sidebar-label font-headline text-title-lg text-on-surface dark:text-dark-on-surface">Quantia</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" aria-label="Colapsar barra lateral" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface cursor-pointer shrink-0">
+            <span id="sidebar-chevron" class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Menú principal" class="flex flex-col gap-xs">
+          <a href="../inicio/Inicio.html" title="Inicio" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">home</span>
+            <span class="sidebar-label">Inicio</span>
+          </a>
+          <a href="../panel-resultados/PanelDeResultados.html" title="Panel" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Panel</span>
+          </a>
+          <a href="../mis-datos/MisDatos.html" title="Mis Datos" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">edit_note</span>
+            <span class="sidebar-label">Mis Datos</span>
+          </a>
+          <a href="../presupuesto-listas/PresupuestoYListas.html" title="Presupuesto y Listas" aria-current="page" class="nav-item relative flex items-center gap-md px-md py-md rounded text-body-md bg-primary-subtle dark:bg-dark-primary-subtle text-primary dark:text-dark-on-primary-subtle font-semibold transition-colors duration-state-change">
+            <span aria-hidden="true" class="collapsed-active-dot hidden w-1.5 h-5 rounded-full bg-primary dark:bg-chart-mint absolute left-0.5 top-1/2 -translate-y-1/2"></span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">checklist</span>
+            <span class="sidebar-label">Presupuesto y Listas</span>
+          </a>
+          <a href="../movimientos/Movimientos.html" title="Movimientos" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label">Movimientos</span>
+          </a>
+          <a href="../evolucion/Evolucion.html" title="Evolución" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">trending_up</span>
+            <span class="sidebar-label">Evolución</span>
+          </a>
+          <a href="../resultado-json/ResultadoJson.html" title="Resultado JSON" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">data_object</span>
+            <span class="sidebar-label">Resultado JSON</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <button type="button" onclick="toggleTheme()" title="Cambiar tema" class="nav-item flex items-center gap-sm px-md py-sm rounded text-label-lg font-label text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface cursor-pointer transition-colors duration-state-change">
+          <span class="theme-icon material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dark_mode</span>
+          <span class="sidebar-label">Tema oscuro</span>
+        </button>
+        <div class="flex items-center gap-md px-sm">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0">VM</div>
+          <div class="sidebar-label min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Valeria Mendoza</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted dark:text-dark-muted">Multimoneda • NIO/USD</p>
+          </div>
+        </div>
+        <a href="../login/Login.html" title="Cerrar sesión" class="nav-item flex items-center gap-sm px-md py-sm rounded text-label-lg font-label text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="md:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-lg h-[60px] flex items-center justify-between dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+      <a href="../inicio/Inicio.html" class="flex items-center gap-sm">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+          <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+          <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface dark:text-dark-on-surface">Quantia</span>
+      </a>
+      <span class="font-label text-label-sm text-primary bg-primary-subtle px-md py-xs rounded-full">Diciembre 2026</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-lg md:p-2xl pb-5xl md:pb-2xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-2xl">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface dark:text-dark-on-surface">Presupuesto y Listas</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant">Controla tus topes mensuales, registra abonos a deudas y concilia recibos de supermercado.</p>
+          </div>
+          <div class="inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant p-xs self-start dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <span class="px-md py-xs rounded-full text-label-sm font-label bg-primary text-on-primary">NIO C$</span>
+            <span class="px-md py-xs rounded-full text-label-sm font-label text-on-surface-variant dark:text-dark-on-surface-variant">USD $</span>
+          </div>
+        </header>
+
+        <!-- Block 1: Presupuesto mensual por categoría -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl md:p-2xl shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-xl dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between gap-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Presupuesto mensual por categoría</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">4 categorías principales</span>
+          </div>
+
+          <div class="flex flex-col gap-lg">
+            <!-- Row 1: Alimentación (Cerca del límite) -->
+            <div class="flex flex-col gap-sm p-lg rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">restaurant</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Alimentación</span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Cerca (88%)</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface"><strong>C$ 7,040.00</strong> / C$ 8,000.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-warning rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <!-- Row 2: Vivienda (Dentro del límite) -->
+            <div class="flex flex-col gap-sm p-lg rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">home</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Vivienda</span>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Dentro del límite</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface"><strong>C$ 10,250.00</strong> / C$ 11,000.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 93%"></div>
+              </div>
+            </div>
+
+            <!-- Row 3: Suscripciones y Entretenimiento (Excedido) -->
+            <div class="flex flex-col gap-sm p-lg rounded-md bg-surface border border-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">subscriptions</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Suscripciones</span>
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="shrink-0 inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Excedido (+16%)</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface"><strong>C$ 1,740.00</strong> / C$ 1,500.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-error rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Block 2 & 3 Grid: Deudas + Lista de Supermercado OCR -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+          <!-- Compromisos de deuda y abonos -->
+          <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Compromisos de deuda y abonos</h2>
+
+            <div class="flex flex-col gap-md">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-md dark:border-dark-outline-variant">
+                <div class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Préstamo personal</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Próximo pago: 20 dic 2026</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-primary-subtle text-primary font-label text-label-sm">NIO</span>
+                </div>
+                <div class="flex items-center justify-between text-body-md tabular-nums">
+                  <span class="text-on-surface-variant dark:text-dark-on-surface-variant">Saldo pendiente:</span>
+                  <strong class="text-on-surface dark:text-dark-on-surface">C$ 18,400.00</strong>
+                </div>
+                <button type="button" onclick="showToast(&#39;Abono registrado en Préstamo personal&#39;)" class="w-full min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                  Registrar abono
+                </button>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-lg rounded-md bg-surface border border-outline-variant flex flex-col gap-md dark:border-dark-outline-variant">
+                <div class="flex items-start justify-between gap-sm">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Tarjeta Multimoneda</h3>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Próximo pago: 28 dic 2026</p>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">USD</span>
+                </div>
+                <div class="flex items-center justify-between text-body-md tabular-nums">
+                  <span class="text-on-surface-variant dark:text-dark-on-surface-variant">Saldo pendiente:</span>
+                  <strong class="text-on-surface dark:text-dark-on-surface">$ 215.00</strong>
+                </div>
+                <button type="button" onclick="showToast(&#39;Abono registrado en Tarjeta Multimoneda&#39;)" class="w-full min-h-[44px] rounded bg-surface-container-lowest border border-outline text-primary hover:bg-primary-subtle font-label text-label-lg transition-colors duration-state-change cursor-pointer dark:bg-dark-surface-container-lowest">
+                  Registrar abono
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <!-- Lista de supermercado inteligente + OCR -->
+          <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Lista de supermercado inteligente</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Sube una foto de tu recibo para conciliar lo planificado vs. real.</p>
+              </div>
+              <button type="button" onclick="toggleOcr()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Subir foto de recibo</span>
+              </button>
+            </div>
+
+            <!-- Planned Items -->
+            <div class="divide-y divide-outline-variant border border-outline-variant rounded-md dark:border-dark-outline-variant">
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <input type="checkbox" checked aria-label="Frutas y verduras frescas" class="rounded border-outline text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Frutas, verduras y granos básicos</p>
+                    <span class="inline-block px-sm py-xs rounded-full bg-primary-subtle text-primary font-label text-label-sm">Alimentación</span>
+                  </div>
+                </div>
+                <span class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface">Est. C$ 950.00</span>
+              </div>
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <input type="checkbox" checked aria-label="Productos de limpieza" class="rounded border-outline text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface dark:text-dark-on-surface">Detergente y artículos de higiene</p>
+                    <span class="inline-block px-sm py-xs rounded-full bg-primary-subtle text-primary font-label text-label-sm">Hogar / Servicios</span>
+                  </div>
+                </div>
+                <span class="font-body text-body-md text-on-surface tabular-nums dark:text-dark-on-surface">Est. C$ 520.00</span>
+              </div>
+            </div>
+
+            <!-- OCR Reconciliation Panel -->
+            <div id="ocr-panel" class="p-lg rounded-md bg-primary-subtle border border-primary flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">document_scanner</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Vista de conciliación OCR (Recibo #4821)</h3>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">3 ítems detectados</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-md bg-surface-container-lowest p-md rounded border border-outline-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+                <div>
+                  <span class="font-label text-label-sm text-muted block">Total planificado</span>
+                  <span class="font-title text-title-lg text-on-surface tabular-nums dark:text-dark-on-surface">C$ 1,470.00</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-muted block">Total real en recibo</span>
+                  <span class="font-title text-title-lg text-on-warning-container tabular-nums">C$ 1,610.00 (+9.5%)</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-sm">
+                <button type="button" onclick="showToast(&#39;Recibo procesado y conciliado&#39;)" class="min-h-[44px] px-lg rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                  Confirmar conciliación
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Navegación móvil" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-5 h-[64px] dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+      <a href="../panel-resultados/PanelDeResultados.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">Panel</span>
+      </a>
+      <a href="../mis-datos/MisDatos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+        <span class="font-label text-label-sm">Datos</span>
+      </a>
+      <a href="../presupuesto-listas/PresupuestoYListas.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary font-semibold">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+        <span class="font-label text-label-sm">Metas</span>
+      </a>
+      <a href="../movimientos/Movimientos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm">Gastos</span>
+      </a>
+      <a href="../evolucion/Evolucion.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+        <span class="font-label text-label-sm">Evolución</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2800);
+    }
+    function toggleOcr() {
+      const p = document.getElementById('ocr-panel');
+      p.hidden = !p.hidden;
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.querySelectorAll('.theme-icon').forEach(el => {
+        el.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+      document.querySelectorAll('button[onclick="toggleTheme()"] .sidebar-label').forEach(el => {
+        el.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
+      });
+    }
+    function toggleSidebar() {
+      const aside = document.getElementById('app-sidebar');
+      if (!aside) return;
+      const collapsed = aside.classList.toggle('md:w-[76px]');
+      aside.classList.toggle('md:w-[240px]', !collapsed);
+      aside.classList.toggle('p-lg', !collapsed);
+      aside.classList.toggle('p-sm', collapsed);
+      const headerRow = aside.querySelector(':scope > div > div:first-child');
+      if (headerRow) {
+        headerRow.classList.toggle('flex-col', collapsed);
+        headerRow.classList.toggle('justify-between', !collapsed);
+      }
+      aside.querySelectorAll('.sidebar-label').forEach(el => {
+        el.classList.toggle('hidden', collapsed);
+      });
+      aside.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('justify-center', collapsed);
+        el.classList.toggle('px-md', !collapsed);
+        el.classList.toggle('px-sm', collapsed);
+      });
+      aside.querySelectorAll('.collapsed-active-dot').forEach(el => {
+        el.classList.toggle('hidden', !collapsed);
+      });
+      const activeItem = aside.querySelector('a[aria-current="page"]');
+      if (activeItem) {
+        activeItem.classList.toggle('ring-1', collapsed);
+        activeItem.classList.toggle('ring-primary/40', collapsed);
+        activeItem.classList.toggle('dark:ring-chart-mint/50', collapsed);
+      }
+      const chev = document.getElementById('sidebar-chevron');
+      if (chev) chev.textContent = collapsed ? 'chevron_right' : 'chevron_left';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolución (/evolucion) — Quantia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0D9488',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#0F766E',
+        'primary-subtle': '#F0FDFA',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'surface': '#F7FAFA',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0FDFA',
+        'surface-container': '#E6EFEF',
+        'on-surface-variant': '#475569',
+        'muted': '#64748B',
+        'outline': '#D7E5E3',
+        'outline-variant': '#E6EFEF',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'chart-teal': '#0F766E',
+        'chart-mint': '#14B8A6',
+        'chart-amber': '#F59E0B',
+        'chart-indigo': '#6366F1',
+        'chart-orange': '#F97316',
+        'chart-slate': '#64748B',
+        'dark-surface': '#0B1211',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-container-lowest': '#111B1A',
+        'dark-surface-container-low': '#162422',
+        'dark-surface-container': '#1E2F2D',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-muted': '#94A3B8',
+        'dark-outline': '#2C423F',
+        'dark-outline-variant': '#1E302E',
+        'dark-primary-subtle': '#123430',
+        'dark-on-primary-subtle': '#CCFBF1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+        '5xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Collapsible Sidebar (240px <-> 76px) -->
+    <aside id="app-sidebar" class="hidden md:flex md:w-[240px] md:shrink-0 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-outline-variant dark:border-dark-outline-variant min-h-[1024px] flex-col justify-between p-lg transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="../inicio/Inicio.html" title="Quantia" class="flex items-center gap-md px-sm py-xs rounded">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+              <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+              <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="sidebar-label font-headline text-title-lg text-on-surface dark:text-dark-on-surface">Quantia</span>
+          </a>
+          <button type="button" onclick="toggleSidebar()" aria-label="Colapsar barra lateral" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface cursor-pointer shrink-0">
+            <span id="sidebar-chevron" class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Menú principal" class="flex flex-col gap-xs">
+          <a href="../inicio/Inicio.html" title="Inicio" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">home</span>
+            <span class="sidebar-label">Inicio</span>
+          </a>
+          <a href="../panel-resultados/PanelDeResultados.html" title="Panel" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Panel</span>
+          </a>
+          <a href="../mis-datos/MisDatos.html" title="Mis Datos" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">edit_note</span>
+            <span class="sidebar-label">Mis Datos</span>
+          </a>
+          <a href="../presupuesto-listas/PresupuestoYListas.html" title="Presupuesto y Listas" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">checklist</span>
+            <span class="sidebar-label">Presupuesto y Listas</span>
+          </a>
+          <a href="../movimientos/Movimientos.html" title="Movimientos" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label">Movimientos</span>
+          </a>
+          <a href="../evolucion/Evolucion.html" title="Evolución" aria-current="page" class="nav-item relative flex items-center gap-md px-md py-md rounded text-body-md bg-primary-subtle dark:bg-dark-primary-subtle text-primary dark:text-dark-on-primary-subtle font-semibold transition-colors duration-state-change">
+            <span aria-hidden="true" class="collapsed-active-dot hidden w-1.5 h-5 rounded-full bg-primary dark:bg-chart-mint absolute left-0.5 top-1/2 -translate-y-1/2"></span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">trending_up</span>
+            <span class="sidebar-label">Evolución</span>
+          </a>
+          <a href="../resultado-json/ResultadoJson.html" title="Resultado JSON" class="nav-item flex items-center gap-md px-md py-md rounded text-body-md text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface hover:text-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">data_object</span>
+            <span class="sidebar-label">Resultado JSON</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-lg border-t border-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+        <button type="button" onclick="toggleTheme()" title="Cambiar tema" class="nav-item flex items-center gap-sm px-md py-sm rounded text-label-lg font-label text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-surface dark:hover:bg-dark-surface cursor-pointer transition-colors duration-state-change">
+          <span class="theme-icon material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dark_mode</span>
+          <span class="sidebar-label">Tema oscuro</span>
+        </button>
+        <div class="flex items-center gap-md px-sm">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0">VM</div>
+          <div class="sidebar-label min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Valeria Mendoza</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted dark:text-dark-muted">Multimoneda • NIO/USD</p>
+          </div>
+        </div>
+        <a href="../login/Login.html" title="Cerrar sesión" class="nav-item flex items-center gap-sm px-md py-sm rounded text-label-lg font-label text-on-surface-variant dark:text-dark-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <header class="md:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-lg h-[60px] flex items-center justify-between dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+      <a href="../inicio/Inicio.html" class="flex items-center gap-sm">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#CCFBF1"></rect>
+          <path d="M10 24C10 16.5 16 11 26 11C26 20 20.5 26 13 26C11.8 26 10.8 25.3 10 24Z" fill="#0F766E"></path>
+          <path d="M13 22L17.5 17.5L20.5 20L25 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface dark:text-dark-on-surface">Quantia</span>
+      </a>
+      <span class="font-label text-label-sm text-primary bg-primary-subtle px-md py-xs rounded-full">Últimos 6 meses</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-lg md:p-2xl pb-5xl md:pb-2xl">
+      <div class="max-w-[1280px] mx-auto flex flex-col gap-2xl">
+        <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface dark:text-dark-on-surface">Evolución Financiera</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant">Compara tu progreso mes a mes en ingresos, gastos, ahorro acumulado y puntaje de salud.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <select aria-label="Rango de meses" class="h-[44px] rounded border border-outline bg-surface-container-lowest px-md font-body text-body-md text-on-surface dark:bg-dark-surface-container-lowest dark:text-dark-on-surface">
+              <option selected>Últimos 6 meses (Jul – Dic 2026)</option>
+              <option>Últimos 3 meses</option>
+              <option>Año completo 2026</option>
+            </select>
+            <div class="inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant p-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+              <span class="px-md py-xs rounded-full font-label text-label-sm bg-primary text-on-primary">NIO C$</span>
+              <span class="px-md py-xs rounded-full font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">USD $</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Variation KPI Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Variación de ahorro</span>
+            <p class="font-headline text-headline-md text-primary tabular-nums">+8% vs. mes anterior</p>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums dark:text-dark-on-surface-variant">Ahorro acumulado: C$ 31,450.00</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Puntaje de salud financiera</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums dark:text-dark-on-surface">72 pts (+6 pts en 3 meses)</p>
+            <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Tendencia positiva constante</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-xs dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Control de gastos hormiga</span>
+            <p class="font-headline text-headline-md text-on-success-container tabular-nums">-14% desde septiembre</p>
+            <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Ahorro recuperado: C$ 1,120.00</p>
+          </article>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+          <!-- Ingresos vs Gastos mes a mes -->
+          <article class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Ingresos vs. Gastos mes a mes</h2>
+              <div class="flex items-center gap-lg font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-chart-teal inline-block"></span> Ingresos</span>
+                <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-sm bg-chart-amber inline-block"></span> Gastos</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-md items-end h-[220px] pt-lg border-b border-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="flex items-end gap-xs w-full justify-center h-[170px]">
+                  <div class="w-4 bg-chart-teal rounded-t-sm" style="height: 82%"></div>
+                  <div class="w-4 bg-chart-amber rounded-t-sm" style="height: 76%"></div>
+                </div>
+                <span class="font-label text-label-sm text-muted pb-xs">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="flex items-end gap-xs w-full justify-center h-[170px]">
+                  <div class="w-4 bg-chart-teal rounded-t-sm" style="height: 84%"></div>
+                  <div class="w-4 bg-chart-amber rounded-t-sm" style="height: 74%"></div>
+                </div>
+                <span class="font-label text-label-sm text-muted pb-xs">Ago</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="flex items-end gap-xs w-full justify-center h-[170px]">
+                  <div class="w-4 bg-chart-teal rounded-t-sm" style="height: 85%"></div>
+                  <div class="w-4 bg-chart-amber rounded-t-sm" style="height: 79%"></div>
+                </div>
+                <span class="font-label text-label-sm text-muted pb-xs">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="flex items-end gap-xs w-full justify-center h-[170px]">
+                  <div class="w-4 bg-chart-teal rounded-t-sm" style="height: 88%"></div>
+                  <div class="w-4 bg-chart-amber rounded-t-sm" style="height: 72%"></div>
+                </div>
+                <span class="font-label text-label-sm text-muted pb-xs">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="flex items-end gap-xs w-full justify-center h-[170px]">
+                  <div class="w-4 bg-chart-teal rounded-t-sm" style="height: 90%"></div>
+                  <div class="w-4 bg-chart-amber rounded-t-sm" style="height: 73%"></div>
+                </div>
+                <span class="font-label text-label-sm text-muted pb-xs">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs h-full justify-end">
+                <div class="flex items-end gap-xs w-full justify-center h-[170px]">
+                  <div class="w-4 bg-chart-teal rounded-t-sm" style="height: 94%"></div>
+                  <div class="w-4 bg-chart-amber rounded-t-sm" style="height: 71%"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface font-semibold pb-xs dark:text-dark-on-surface">Dic</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Puntaje de Salud Financiera (Línea) -->
+          <article class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-[0_1px_2px_rgba(15,23,42,0.06)] flex flex-col gap-lg dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-dark-on-surface">Evolución del puntaje (0–100)</h2>
+            <svg viewBox="0 0 360 190" class="w-full" role="img" aria-label="Línea de evolución del puntaje de salud financiera de 64 a 72 puntos">
+              <line x1="20" y1="40" x2="340" y2="40" class="stroke-outline-variant dark:stroke-dark-outline" stroke-dasharray="4 4"></line>
+              <line x1="20" y1="95" x2="340" y2="95" class="stroke-outline-variant dark:stroke-dark-outline" stroke-dasharray="4 4"></line>
+              <line x1="20" y1="150" x2="340" y2="150" class="stroke-outline-variant dark:stroke-dark-outline" stroke-dasharray="4 4"></line>
+              <polyline fill="none" class="stroke-primary dark:stroke-chart-mint" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="35,125 95,118 155,122 215,96 275,82 325,64"></polyline>
+              <circle cx="35" cy="125" r="5" class="fill-primary dark:fill-chart-mint"></circle>
+              <circle cx="95" cy="118" r="5" class="fill-primary dark:fill-chart-mint"></circle>
+              <circle cx="155" cy="122" r="5" class="fill-primary dark:fill-chart-mint"></circle>
+              <circle cx="215" cy="96" r="5" class="fill-primary dark:fill-chart-mint"></circle>
+              <circle cx="275" cy="82" r="5" class="fill-primary dark:fill-chart-mint"></circle>
+              <circle cx="325" cy="64" r="6" class="fill-chart-mint stroke-primary dark:stroke-dark-on-primary-subtle" stroke-width="2"></circle>
+              <text x="325" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" class="fill-on-surface dark:fill-dark-on-surface">72</text>
+              <text x="35" y="175" text-anchor="middle" font-size="11" class="fill-muted dark:fill-dark-muted">Jul</text>
+              <text x="95" y="175" text-anchor="middle" font-size="11" class="fill-muted dark:fill-dark-muted">Ago</text>
+              <text x="155" y="175" text-anchor="middle" font-size="11" class="fill-muted dark:fill-dark-muted">Sep</text>
+              <text x="215" y="175" text-anchor="middle" font-size="11" class="fill-muted dark:fill-dark-muted">Oct</text>
+              <text x="275" y="175" text-anchor="middle" font-size="11" class="fill-muted dark:fill-dark-muted">Nov</text>
+              <text x="325" y="175" text-anchor="middle" font-size="11" font-weight="600" class="fill-on-surface dark:fill-dark-on-surface">Dic</text>
+            </svg>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Navegación móvil" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-5 h-[64px] dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+      <a href="../panel-resultados/PanelDeResultados.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">Panel</span>
+      </a>
+      <a href="../mis-datos/MisDatos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+        <span class="font-label text-label-sm">Datos</span>
+      </a>
+      <a href="../presupuesto-listas/PresupuestoYListas.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+        <span class="font-label text-label-sm">Metas</span>
+      </a>
+      <a href="../movimientos/Movimientos.html" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm">Gastos</span>
+      </a>
+      <a href="../evolucion/Evolucion.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary font-semibold">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+        <span class="font-label text-label-sm">Evolución</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.querySelectorAll('.theme-icon').forEach(el => {
+        el.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+      document.querySelectorAll('button[onclick="toggleTheme()"] .sidebar-label').forEach(el => {
+        el.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
+      });
+    }
+    function toggleSidebar() {
+      const aside = document.getElementById('app-sidebar');
+      if (!aside) return;
+      const collapsed = aside.classList.toggle('md:w-[76px]');
+      aside.classList.toggle('md:w-[240px]', !collapsed);
+      aside.classList.toggle('p-lg', !collapsed);
+      aside.classList.toggle('p-sm', collapsed);
+      const headerRow = aside.querySelector(':scope > div > div:first-child');
+      if (headerRow) {
+        headerRow.classList.toggle('flex-col', collapsed);
+        headerRow.classList.toggle('justify-between', !collapsed);
+      }
+      aside.querySelectorAll('.sidebar-label').forEach(el => {
+        el.classList.toggle('hidden', collapsed);
+      });
+      aside.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('justify-center', collapsed);
+        el.classList.toggle('px-md', !collapsed);
+        el.classList.toggle('px-sm', collapsed);
+      });
+      aside.querySelectorAll('.collapsed-active-dot').forEach(el => {
+        el.classList.toggle('hidden', !collapsed);
+      });
+      const activeItem = aside.querySelector('a[aria-current="page"]');
+      if (activeItem) {
+        activeItem.classList.toggle('ring-1', collapsed);
+        activeItem.classList.toggle('ring-primary/40', collapsed);
+        activeItem.classList.toggle('dark:ring-chart-mint/50', collapsed);
+      }
+      const chev = document.getElementById('sidebar-chevron');
+      if (chev) chev.textContent = collapsed ? 'chevron_right' : 'chevron_left';
+    }
+  </script>
+
+
+</body></html>
